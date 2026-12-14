@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRISM Welfare & Development Organization (PWDO)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crimson: #A51C30;
+            --crimson-dark: #701020;
+            --charcoal: #1E1E1E;
+            --gold: #C5A059;
+            --bg-light: #F9F9FB;
+            --white: #FFFFFF;
+            --text-dark: #2B2B2B;
+            --text-muted: #5A5A5A;
+            --border-color: #E2E8F0;
+            --pak-green: #00401A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* SVG Background Watermark - Official Flag of Pakistan */
+        .watermark-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85vw;
+            max-width: 1100px;
+            height: auto;
+            opacity: 0.14;
+            z-index: 0;
+            pointer-events: none;
+            filter: drop-shadow(0px 8px 24px rgba(0, 64, 26, 0.25));
+        }
+
+        .relative-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Typography Defaults */
+        h1, h2, h3, h4, .serif-font {
+            font-family: 'Merriweather', serif;
+        }
+
+        /* Top Header Bar */
+        .top-bar {
+            background-color: var(--charcoal);
+            color: var(--white);
+            padding: 10px 0;
+            font-size: 0.85rem;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .compliance-badges {
+            display: flex;
+            gap: 16px;
+        }
+
+        .badge-tag {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 3px 10px;
+            border-radius: 4px;
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigation Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+        }
+
+        .logo-shield {
+            width: 55px;
+            height: 65px;
+            background-color: var(--crimson);
+            clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 4px 10px rgba(165, 28, 48, 0.3);
+        }
+
+        .brand-text h1 {
+            color: var(--crimson);
+            font-size: 1.45rem;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--crimson);
+        }
+
+        .btn-crimson {
+            background-color: var(--crimson);
+            color: var(--white) !important;
+            padding: 10px 22px;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+            display: inline-block;
+        }
+
+        .btn-crimson:hover {
+            background-color: var(--crimson-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.92) 0%, rgba(112, 16, 32, 0.88) 100%), url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 110px 0 90px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--charcoal);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 24px;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 36px;
+            max-width: 780px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--charcoal);
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(197, 160, 89, 0.4);
+        }
+
+        .btn-gold:hover {
+            background-color: #d6b26b;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--charcoal);
+        }
+
+        /* Pillars Section */
+        .section-padding {
+            padding: 90px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 60px;
+        }
+
+        .section-subtitle {
+            color: var(--crimson);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--charcoal);
+            margin-bottom: 16px;
+        }
+
+        .divider {
+            width: 70px;
+            height: 4px;
+            background-color: var(--gold);
+            margin: 0 auto 20px;
+            border-radius: 2px;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .pillar-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 36px 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--crimson);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(165, 28, 48, 0.12);
+        }
+
+        .pillar-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(165, 28, 48, 0.08);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--crimson);
+            margin-bottom: 24px;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 14px;
+            color: var(--charcoal);
+        }
+
+        .pillar-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Board of Governors / Leadership Section */
+        .board-section {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .founder-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--white) 0%, #FFFDF8 100%);
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 40px;
+            display: flex;
+            gap: 36px;
+            align-items: center;
+            box-shadow: 0 12px 35px rgba(197, 160, 89, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .founder-img-wrapper {
+            flex-shrink: 0;
+            width: 220px;
+            height: 270px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 4px solid var(--crimson);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .founder-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .founder-details h3 {
+            font-size: 1.8rem;
+            color: var(--crimson);
+            margin-bottom: 6px;
+        }
+
+        .founder-title {
+            color: var(--gold);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .founder-bio {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .cred-tags {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cred-badge {
+            background-color: rgba(165, 28, 48, 0.08);
+            color: var(--crimson);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(165, 28, 48, 0.2);
+        }
+
+        .member-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--crimson);
+            transition: transform 0.2s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .member-avatar {
+            width: 90px;
+            height: 90px;
+            background-color: var(--bg-light);
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--crimson);
+            border: 2px solid var(--gold);
+        }
+
+        .member-card h4 {
+            font-size: 1.15rem;
+            color: var(--charcoal);
+            margin-bottom: 6px;
+        }
+
+        .member-role {
+            color: var(--crimson);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .member-edu {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        /* Interactive Impact Calculator */
+        .calculator-section {
+            background-color: var(--charcoal);
+            color: var(--white);
+            border-radius: 12px;
+            padding: 50px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            margin-top: 60px;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .calc-controls h3 {
+            color: var(--gold);
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            background: #333;
+            border-radius: 4px;
+            outline: none;
+            accent-color: var(--gold);
+        }
+
+        .calc-results {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .result-number {
+            font-size: 3.2rem;
+            font-family: 'Merriweather', serif;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .result-label {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--charcoal);
+            color: var(--white);
+            padding: 70px 0 30px;
+            border-top: 4px solid var(--crimson);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .founder-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .founder-img-wrapper {
+                margin: 0 auto;
+            }
+            .cred-tags {
+                justify-content: center;
+            }
+            .calc-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2rem; }
+            .hero-cta { flex-direction: column; }
+            .nav-container { height: auto; padding: 15px 0; flex-direction: column; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SVG Watermark of Official Pakistan Flag -->
+    <svg class="watermark-bg" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+        <rect width="900" height="600" fill="#00401A"/>
+        <rect width="225" height="600" fill="#FFFFFF"/>
+        <g fill="#FFFFFF">
+            <path d="M 610,195 A 135,135 0 1 0 610,405 A 162,162 0 1 1 610,195 Z"/>
+            <polygon points="615,225 628,265 670,265 636,290 649,330 615,305 581,330 594,290 560,265 602,265"/>
+        </g>
+    </svg>
+
+    <div class="relative-container">
+        <!-- Top Regulatory Bar -->
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <div>National Policy & Development Governance | Pakistan</div>
+                <div class="compliance-badges">
+                    <span class="badge-tag">SECP Sec 42 Proposed</span>
+                    <span class="badge-tag">FBR Sec 2(36)</span>
+                    <span class="badge-tag">EAD Aligned</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Navigation -->
+        <header>
+            <div class="container nav-container">
+                <a href="#" class="brand-logo">
+                    <div class="logo-shield">P</div>
+                    <div class="brand-text">
+                        <h1>PRISM</h1>
+                        <p>Welfare & Development Organization</p>
+                    </div>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#pillars">Pillars</a></li>
+                        <li><a href="#leadership">Board of Governors</a></li>
+                        <li><a href="#impact">Impact</a></li>
+                        <li><a href="#contact" class="btn-crimson">Partner With Us</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <span class="hero-tag">Empowering Resilience Through Research & Action</span>
+                <h2>Transforming Structural Vulnerabilities Into Sustainable National Growth</h2>
+                <p>PRISM Welfare & Development Organization combines rigorous econometric research with targeted grassroots action across poverty alleviation, educational equity, climate adaptation, and peacebuilding.</p>
+                <div class="hero-cta">
+                    <a href="#pillars" class="btn-gold">Explore Our 5 Pillars</a>
+                    <a href="#leadership" class="btn-outline">Meet Board Leadership</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 Core Pillars -->
+        <section id="pillars" class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Operational Framework</span>
+                    <h2 class="section-title">The Five Pillars of PRISM</h2>
+                    <div class="divider"></div>
+                    <p>Our integrated model bridges academic research at top defense and economic institutions with direct community interventions.</p>
+                </div>
+
+                <div class="pillars-grid">
+                    <div class="pillar-card">
+                        <div class="pillar-icon">📊</div>
+                        <h3>Policy & Econometric Research</h3>
+                        <p>Designing quantitative baseline surveys, multi-variable impact evaluations, and empirical briefs to guide central bank policy and development grants.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon">🎓</div>
+                        <h3>Educational Access & Equity</h3>
+                        <p>Disbursing targeted academic scholarships and technical skill training to youth in remote alpine districts and underserved urban centers.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon">⚖️</div>
+                        <h3>Poverty Alleviation & Welfare</h3>
+                        <p>Implementing data-driven micro-grants and community asset transfer programs designed to lift vulnerable households above subsistence levels.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon">🌱</div>
+                        <h3>Climate & Eco-Sustainability</h3>
+                        <p>Building climate adaptation frameworks for disaster-prone valleys, focusing on flood resilience, glacier monitoring, and renewable local infrastructure.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon">🕊️</div>
+                        <h3>Peacebuilding & Social Cohesion</h3>
+                        <p>Fostering civic engagement, youth conflict resolution workshops, and community mediation models to build institutional harmony.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Board of Governors Section -->
+        <section id="leadership" class="section-padding board-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Institutional Governance</span>
+                    <h2 class="section-title">Board of Governors</h2>
+                    <div class="divider"></div>
+                    <p>Led by economists, legal experts, and peace scholars dedicated to ethical oversight and national development.</p>
+                </div>
+
+                <!-- Founder Card -->
+                <div class="founder-card">
+                    <div class="founder-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop" alt="Zahid Iqbal - Founder">
+                    </div>
+                    <div class="founder-details">
+                        <h3>Zahid Iqbal</h3>
+                        <span class="founder-title">Founder & Executive Director</span>
+                        <p class="founder-bio">Originating from Chitral, Upper KP, Zahid Iqbal founded PRISM to bridge empirical economic research with grassroots development. Holding a Bachelor of Sciences in Economics from the National Defence University (NDU) Islamabad, he specializes in macroeconomic policy evaluation, climate finance models, and field micro-surveys.</p>
+                        <div class="cred-tags">
+                            <span class="cred-badge">BS Economics, NDU Islamabad</span>
+                            <span class="cred-badge">Chitral Development Focus</span>
+                            <span class="cred-badge">Policy Research Lead</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Remaining Board Members -->
+                <div class="board-grid">
+                    <div class="member-card">
+                        <div class="member-avatar">👨‍💼</div>
+                        <h4>Faheem Gul</h4>
+                        <div class="member-role">Director of Economic Policy & Research</div>
+                        <div class="member-edu">BS Economics, NDU Islamabad</div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-avatar">⚖️</div>
+                        <h4>Adnan Lehri</h4>
+                        <div class="member-role">Director of Legal & Regulatory Compliance</div>
+                        <div class="member-edu">International Law</div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-avatar">🕊️</div>
+                        <h4>Tanzeel Urehman</h4>
+                        <div class="member-role">Director of Peacebuilding & Social Cohesion</div>
+                        <div class="member-edu">BS Peace & Conflict Studies, NDU</div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-avatar">📈</div>
+                        <h4>Beberg Lehri</h4>
+                        <div class="member-role">Director of Field Metrics & Micro-Surveys</div>
+                        <div class="member-edu">Economics, NDU Islamabad</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Calculator -->
+        <section id="impact" class="section-padding">
+            <div class="container">
+                <div class="calculator-section">
+                    <div class="calc-grid">
+                        <div class="calc-controls">
+                            <h3>Projected Community Impact</h3>
+                            <p style="color: rgba(255,255,255,0.8); margin-bottom: 24px;">Adjust grant allocation to model economic benefit output across alpine and rural union councils.</p>
+                            
+                            <div class="form-group">
+                                <label for="grantRange">Annual Project Budget (PKR Million): <span id="budgetValue" style="color: var(--gold);">5.0</span>M</label>
+                                <input type="range" id="grantRange" class="slider" min="1" max="25" step="0.5" value="5" oninput="updateImpact()">
+                            </div>
+                        </div>
+
+                        <div class="calc-results">
+                            <div class="result-number" id="beneficiaryCount">1,250</div>
+                            <div class="result-label">Direct Household Beneficiaries Projected</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer id="contact">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h4 style="color: var(--white); font-size: 1.4rem; font-family: 'Merriweather', serif;">PRISM PWDO</h4>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 12px;">PRISM Welfare & Development Organization is a non-profit initiative dedicated to poverty alleviation, research, climate resilience, and peace building across Pakistan.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Pillars</h4>
+                        <ul class="footer-links">
+                            <li><a href="#pillars">Economic Research</a></li>
+                            <li><a href="#pillars">Education Equity</a></li>
+                            <li><a href="#pillars">Poverty Alleviation</a></li>
+                            <li><a href="#pillars">Climate Action</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Governance</h4>
+                        <ul class="footer-links">
+                            <li><a href="#leadership">Board Leadership</a></li>
+                            <li><a href="#leadership">Statutory MoA</a></li>
+                            <li><a href="#leadership">SECP Compliance</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Headquarters</h4>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">Islamabad Capital Territory, Pakistan</p>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 8px;">Regional Focus: Upper Chitral & KP</p>
+                    </div>
+                </div>
+
+                <div class="copyright">
+                    <p>&copy; 2026 PRISM Welfare & Development Organization (PWDO). All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function updateImpact() {
+            const budget = parseFloat(document.getElementById('grantRange').value);
+            document.getElementById('budgetValue').innerText = budget.toFixed(1);
+            const beneficiaries = Math.round(budget * 250);
+            document.getElementById('beneficiaryCount').innerText = beneficiaries.toLocaleString();
+        }
+    </script>
+</body>
+</html>
